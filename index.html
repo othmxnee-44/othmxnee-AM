@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTHMXNEE | ARCHIVE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Poppins:wght@300;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #000; --text: #fff; --accent: #007AFF; }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; -webkit-user-select: none; user-select: none; }
+        body { background-color: var(--bg); color: var(--text); font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+
+        #canvas { position: fixed; top: 0; left: 0; z-index: -1; background: #000; }
+
+        /* Start Button Overlay */
+        #overlay {
+            position: fixed; inset: 0; background: #000; z-index: 9999;
+            display: flex; justify-content: center; align-items: center; transition: 1s;
+        }
+        #start-btn {
+            padding: 22px 60px; border: 1px solid #333; background: none; color: white;
+            font-family: 'Syncopate'; cursor: pointer; letter-spacing: 12px; transition: 0.5s; font-size: 0.7rem;
+        }
+        #start-btn:hover { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 20px rgba(0, 122, 255, 0.2); }
+
+        nav { position: absolute; width: 100%; padding: 40px 8%; display: flex; justify-content: space-between; z-index: 100; mix-blend-mode: difference; }
+        .logo { font-family: 'Syncopate'; font-size: 1.2rem; text-decoration: none; color: white; letter-spacing: 2px; }
+
+        section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 0 10%; position: relative; }
+        .hero-title { font-size: clamp(4rem, 20vw, 12rem); font-weight: 900; line-height: 0.85; letter-spacing: -8px; text-transform: uppercase; }
+        
+        /* High Visibility OTHMXNEE Stroke */
+        .stroke { 
+            color: transparent; 
+            -webkit-text-stroke: 2.5px rgba(255,255,255,0.5); 
+            transition: 0.5s;
+        }
+        .stroke:hover { -webkit-text-stroke: 2.5px var(--accent); }
+
+        /* LARGER 4 PROJECT LAYOUT */
+        .container { width: 100%; max-width: 1700px; margin: 0 auto 150px; padding: 0 5%; }
+        
+        .grid-top { 
+            display: grid; grid-template-columns: repeat(3, 1fr); 
+            gap: 60px; margin-bottom: 60px; 
+        }
+        .grid-bottom { 
+            display: flex; justify-content: center; 
+        }
+        .bottom-card { width: calc(33.33% - 40px); }
+
+        .work-card { 
+            background: #080808; border: 1px solid #1a1a1a; padding: 25px;
+            transition: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .work-card:hover { 
+            transform: translateY(-25px) scale(1.04); 
+            border-color: var(--accent); 
+            box-shadow: 0 30px 60px rgba(0,122,255,0.2); 
+        }
+        .work-card img { width: 100%; height: auto; filter: grayscale(1) brightness(0.6); transition: 0.7s; }
+        .work-card:hover img { filter: grayscale(0) brightness(1); }
+        .work-card p { padding:25px 10px 10px; font-size:0.8rem; color:#888; letter-spacing: 4px; text-transform: uppercase; text-align: center; font-weight: 700; }
+
+        /* Cosmic Mouse Follower */
+        .circle { 
+            width: 60px; height: 60px; border: 1.5px solid rgba(0, 122, 255, 0.5);
+            position: fixed; border-radius: 50%; pointer-events: none; z-index: 10000; 
+            transition: 0.1s ease-out; background: radial-gradient(circle, rgba(0, 122, 255, 0.1), transparent 70%);
+        }
+
+        .ig-link { color: inherit; text-decoration: none; transition: 0.3s; }
+        .ig-link:hover { color: var(--accent); opacity: 1 !important; }
+
+        footer { padding: 80px 8%; font-size: 0.7rem; color: #333; letter-spacing: 5px; display: flex; justify-content: space-between; text-transform: uppercase; }
+
+        @media (max-width: 1200px) {
+            .grid-top { grid-template-columns: 1fr; }
+            .bottom-card { width: 100%; }
+            .hero-title { font-size: 4.5rem; letter-spacing: -2px; }
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <div id="overlay">
+        <button id="start-btn">ACTIVATE OTHMXNEE</button>
+    </div>
+
+    <canvas id="canvas"></canvas>
+    <div class="circle"></div>
+
+    <nav>
+        <a href="https://www.instagram.com/othmxnee/" target="_blank" class="logo">OTHMXNEE</a>
+        <a href="https://www.instagram.com/othmxnee/" target="_blank" class="ig-link" style="font-size: 0.6rem; letter-spacing: 4px; opacity: 0.5;">INSTAGRAM</a>
+    </nav>
+
+    <audio id="space-audio" loop src="audiopapkin-ambient-soundscapes-001-space-atmosphere-303246.mp3"></audio>
+
+    <section>
+        <h1 class="hero-title">OTHMANE EL<br><span class="stroke">HARCHICHE</span></h1>
+        <p style="color: #666; margin-top: 30px; max-width: 650px; letter-spacing: 1.5px; line-height: 1.8; font-weight: 300;">
+            I am Othmane El Harchiche, a 16-year-old creator. I started my journey in design 2 years ago and expanded into web development 1 year ago, merging visual aesthetics with functional code.
+        </p>
+    </section>
+
+    <div class="container">
+        <div class="grid-top">
+            <div class="work-card"><img src="bgptiXpUjKg-HD.jpg"><p>Messi Concept</p></div>
+            <div class="work-card"><img src="gVjj3drSD8w-HD.jpg"><p>Rijkaard Visual</p></div>
+            <div class="work-card"><img src="New Project.png"><p>E-Football Art</p></div>
+        </div>
+        <div class="grid-bottom">
+            <div class="work-card bottom-card"><img src="New Projecto.png"><p>Gaming Aesthetic</p></div>
+        </div>
+    </div>
+
+    <footer>
+        <div>OTHMXNEE © 2026</div>
+        <div>DESIGNER & DEVELOPER</div>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const audio = document.getElementById('space-audio');
+        const overlay = document.getElementById('overlay');
+        let celestialBodies = [];
+        let mouse = { x: -300, y: -300, radius: 300 };
+
+        document.getElementById('start-btn').addEventListener('click', () => {
+            overlay.style.opacity = '0';
+            setTimeout(() => overlay.style.display = 'none', 1000);
+            audio.volume = 0.14; 
+            audio.play();
+        });
+
+        window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+        function init() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            celestialBodies = [];
+            
+            // Earth, Sun, Moon system configuration
+            const types = [
+                { r: 45, color: 'rgba(255, 255, 255, 0.4)', speed: 0.00035 }, // Sun
+                { r: 24, color: 'rgba(0, 122, 255, 0.35)', speed: 0.0007 },   // Earth
+                { r: 14, color: 'rgba(255, 255, 255, 0.25)', speed: 0.0012 }  // Moon
+            ];
+
+            for (let i = 0; i < 15; i++) {
+                let type = types[i % types.length];
+                let x = Math.random() * canvas.width;
+                let y = Math.random() * canvas.height;
+                celestialBodies.push({
+                    x: x, y: y, baseX: x, baseY: y,
+                    radius: type.r, color: type.color,
+                    density: (Math.random() * 35) + 30,
+                    offset: Math.random() * 100,
+                    speed: type.speed
+                });
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < celestialBodies.length; i++) {
+                let p = celestialBodies[i];
+                let dx = mouse.x - p.x;
+                let dy = mouse.y - p.y;
+                let distance = Math.sqrt(dx*dx + dy*dy);
+                
+                if (distance < mouse.radius) {
+                    let force = (mouse.radius - distance) / mouse.radius;
+                    p.x -= (dx / distance) * force * p.density;
+                    p.y -= (dy / distance) * force * p.density;
+                } else {
+                    p.x -= (p.x - p.baseX) * 0.05;
+                    p.y -= (p.y - p.baseY) * 0.05;
+                    p.baseY += Math.sin(Date.now() * p.speed + p.offset) * 0.7;
+                    p.baseX += Math.cos(Date.now() * p.speed + p.offset) * 0.5;
+                }
+                
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            requestAnimationFrame(animate);
+        }
+
+        init(); animate();
+        window.addEventListener('resize', init);
+
+        const circle = document.querySelector('.circle');
+        window.addEventListener('mousemove', e => {
+            circle.style.left = e.clientX - 30 + 'px'; 
+            circle.style.top = e.clientY - 30 + 'px';
+        });
+    </script>
+</body>
+</html>
